@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:cctv.banjarkab.go.id)",
+      "Bash(dir:*)",
+      "Bash(where:*)",
+      "Bash(winget:*)",
+      "Bash(curl:*)",
+      "Bash(banjarkab_cameras.json)",
+      "Bash(cat:*)",
+      "Bash(python3:*)",
+      "Bash(py:*)",
+      "Bash(setx PATH \"%PATH%;C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python313;C:\\Users\\Administrator\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\")",
+      "Bash(timeout /t 3)",
+      "Bash(timeout:*)",
+      "Bash(ping:*)",
+      "WebSearch",
+      "Bash(ipconfig:*)",
+      "Bash(tar:*)",
+      "Bash(requirements_full.txt)",
+      "Bash(test:*)",
+      "Bash(git --version)",
+      "Bash(git init:*)",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

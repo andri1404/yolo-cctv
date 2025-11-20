@@ -1,0 +1,83 @@
+{
+  "info": "Contoh format camera URLs untuk berbagai sumber",
+  "cameras": [
+    {
+      "name": "Webcam Default",
+      "url": "0",
+      "type": "webcam",
+      "description": "Webcam laptop/PC default"
+    },
+    {
+      "name": "Webcam Kedua",
+      "url": "1",
+      "type": "webcam",
+      "description": "Webcam external atau kamera kedua"
+    },
+    {
+      "name": "IP Camera RTSP",
+      "url": "rtsp://admin:password@192.168.1.100:554/stream1",
+      "type": "rtsp",
+      "description": "IP camera dengan RTSP protocol (paling umum)"
+    },
+    {
+      "name": "IP Camera RTSP No Auth",
+      "url": "rtsp://192.168.1.100:554/live",
+      "type": "rtsp",
+      "description": "RTSP tanpa username/password"
+    },
+    {
+      "name": "HTTP MJPEG Stream",
+      "url": "http://192.168.1.100:8080/video",
+      "type": "http-mjpeg",
+      "description": "HTTP Motion JPEG stream"
+    },
+    {
+      "name": "HLS Stream",
+      "url": "http://example.com/live/stream.m3u8",
+      "type": "hls",
+      "description": "HTTP Live Streaming (HLS) - common for web cams"
+    },
+    {
+      "name": "HTTPS HLS Stream",
+      "url": "https://example.com/live/camera1/index.m3u8",
+      "type": "hls",
+      "description": "Secure HLS stream"
+    },
+    {
+      "name": "YouTube Live Stream",
+      "url": "https://www.youtube.com/watch?v=XXXXXX",
+      "type": "youtube",
+      "description": "YouTube live stream (butuh youtube-dl)"
+    }
+  ],
+  "notes": {
+    "rtsp_ports": "Default RTSP ports: 554 (standard), 8554 (alternative)",
+    "http_ports": "Default HTTP ports: 80, 8080, 8081",
+    "common_paths": [
+      "/stream1",
+      "/live",
+      "/video",
+      "/cam/realmonitor",
+      "/h264",
+      "/axis-cgi/mjpg/video.cgi"
+    ],
+    "hikvision": "rtsp://admin:password@ip:554/Streaming/Channels/101",
+    "dahua": "rtsp://admin:password@ip:554/cam/realmonitor?channel=1&subtype=0",
+    "axis": "rtsp://ip:554/axis-media/media.amp",
+    "vivotek": "rtsp://ip:554/live.sdp",
+    "foscam": "rtsp://admin:password@ip:554/videoMain"
+  },
+  "cctv_banjarkab": {
+    "website": "https://cctv.banjarkab.go.id/",
+    "method": "Parse menggunakan browser DevTools atau extract_cctv_urls.py",
+    "expected_format": "Kemungkinan HLS (.m3u8) atau MJPEG",
+    "instructions": [
+      "1. Buka website di browser",
+      "2. Tekan F12 untuk DevTools",
+      "3. Tab Network → Filter Media",
+      "4. Refresh halaman",
+      "5. Cari request .m3u8 atau .mp4",
+      "6. Copy URL dan paste ke aplikasi"
+    ]
+  }
+}

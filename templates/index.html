@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCTV YOLO Detection System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .control-panel {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .control-panel h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-parse {
+            background: #10b981;
+        }
+
+        .btn-parse:hover {
+            background: #059669;
+        }
+
+        .camera-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .camera-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .camera-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .camera-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .camera-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .detection-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stats-panel {
+            width: 100%;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.85em;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stat-icon {
+            font-size: 1.2em;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .camera-video {
+            width: 100%;
+            height: auto;
+            display: block;
+            background: #000;
+            min-height: 300px;
+        }
+
+        .camera-controls {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-remove {
+            background: #ef4444;
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        .btn-remove:hover {
+            background: #dc2626;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .info-box p {
+            color: #1e40af;
+            line-height: 1.6;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6b7280;
+        }
+
+        .empty-state svg {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .camera-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎥 CCTV YOLOv11 Detection System</h1>
+
+        <div class="control-panel">
+            <h2>🎥 CCTV Kabupaten Banjar (53 Kamera)</h2>
+            <div class="info-box">
+                <p>✨ Powered by YOLOv11 (Latest Model) - Real-time Object Detection & Tracking<br>
+                   🎯 Optimized for Traffic Monitoring: Person, Car, Motorcycle, Bus, Truck, Bicycle</p>
+            </div>
+
+            <div class="input-group">
+                <select id="banjarkab-camera-select" style="flex: 1; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px;">
+                    <option value="">-- Pilih Kamera CCTV Banjarkab --</option>
+                </select>
+                <button class="btn-parse" onclick="addBanjarkabCamera()">➕ Tambah Kamera Ini</button>
+            </div>
+
+            <h2 style="margin-top: 25px;">Tambah Camera Manual</h2>
+            <div class="input-group">
+                <input type="text" id="camera-name" placeholder="Nama Camera (contoh: Bundaran HI)">
+                <input type="text" id="camera-url" placeholder="Stream URL (rtsp://... atau http://...)">
+                <button onclick="addCamera()">➕ Tambah Camera</button>
+            </div>
+        </div>
+
+        <div id="camera-list">
+            <div class="empty-state">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                </svg>
+                <h3>Belum ada camera yang ditambahkan</h3>
+                <p>Silakan parse website atau tambahkan camera secara manual</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Store Banjarkab cameras data
+        let banjarkabCameras = [];
+
+        // Load existing cameras on page load
+        window.onload = function() {
+            loadCameras();
+            loadBanjarkabCameraList();
+        };
+
+        async function loadBanjarkabCameraList() {
+            try {
+                const response = await fetch('/get_banjarkab_cameras');
+                const data = await response.json();
+
+                if (data.success && data.cameras) {
+                    banjarkabCameras = data.cameras;
+                    const select = document.getElementById('banjarkab-camera-select');
+
+                    // Clear existing options except first
+                    select.innerHTML = '<option value="">-- Pilih Kamera CCTV Banjarkab --</option>';
+
+                    // Add camera options
+                    data.cameras.forEach((camera, index) => {
+                        const option = document.createElement('option');
+                        option.value = index;
+                        option.textContent = `${camera.name} (${camera.id})`;
+                        select.appendChild(option);
+                    });
+
+                    console.log(`Loaded ${data.cameras.length} Banjarkab cameras`);
+                }
+            } catch (error) {
+                console.error('Error loading Banjarkab cameras:', error);
+            }
+        }
+
+        async function addBanjarkabCamera() {
+            const select = document.getElementById('banjarkab-camera-select');
+            const selectedIndex = select.value;
+
+            if (!selectedIndex) {
+                alert('Pilih kamera terlebih dahulu!');
+                return;
+            }
+
+            const camera = banjarkabCameras[selectedIndex];
+
+            try {
+                const response = await fetch('/add_camera', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: camera.name,
+                        url: camera.stream_url
+                    })
+                });
+
+                if (response.ok) {
+                    alert(`Kamera "${camera.name}" berhasil ditambahkan!`);
+                    loadCameras();
+                } else {
+                    const error = await response.json();
+                    alert('Error: ' + (error.error || 'Gagal menambahkan kamera'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function parseCCTV() {
+            const url = document.getElementById('cctv-website-url').value;
+            const button = event.target;
+            button.disabled = true;
+            button.textContent = '⏳ Parsing...';
+
+            try {
+                const response = await fetch('/parse_cctv', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ url: url })
+                });
+
+                const data = await response.json();
+
+                if (data.cameras && data.cameras.length > 0) {
+                    alert(`Ditemukan ${data.cameras.length} camera! Menambahkan...`);
+
+                    for (const camera of data.cameras) {
+                        await addCameraFromParsing(camera.name, camera.url);
+                    }
+
+                    loadCameras();
+                } else {
+                    alert('Tidak ditemukan camera stream di website tersebut.\nSilakan tambahkan URL stream secara manual.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error parsing website: ' + error.message);
+            } finally {
+                button.disabled = false;
+                button.textContent = '🔍 Parse Website';
+            }
+        }
+
+        async function addCamera() {
+            const name = document.getElementById('camera-name').value;
+            const url = document.getElementById('camera-url').value;
+
+            if (!url) {
+                alert('Masukkan URL stream camera!');
+                return;
+            }
+
+            try {
+                const response = await fetch('/add_camera', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name || 'Camera',
+                        url: url
+                    })
+                });
+
+                if (response.ok) {
+                    document.getElementById('camera-name').value = '';
+                    document.getElementById('camera-url').value = '';
+                    loadCameras();
+                } else {
+                    alert('Error menambahkan camera');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function addCameraFromParsing(name, url) {
+            const response = await fetch('/add_camera', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ name: name, url: url })
+            });
+            return response.ok;
+        }
+
+        async function loadCameras() {
+            try {
+                const response = await fetch('/list_cameras');
+                const data = await response.json();
+
+                const cameraList = document.getElementById('camera-list');
+
+                if (!data.cameras || data.cameras.length === 0) {
+                    cameraList.innerHTML = `
+                        <div class="empty-state">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <h3>Belum ada camera yang ditambahkan</h3>
+                            <p>Silakan parse website atau tambahkan camera secara manual</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                cameraList.innerHTML = '<div class="camera-grid">' +
+                    data.cameras.map(camera => {
+                        const stats = camera.detection_stats || {};
+                        const total = camera.total_detections || 0;
+
+                        // Build stats HTML
+                        let statsHTML = '';
+                        if (stats.person > 0) statsHTML += `<div class="stat-item"><span class="stat-icon">🚶</span>${stats.person}</div>`;
+                        if (stats.car > 0) statsHTML += `<div class="stat-item"><span class="stat-icon">🚗</span>${stats.car}</div>`;
+                        if (stats.motorcycle > 0) statsHTML += `<div class="stat-item"><span class="stat-icon">🏍️</span>${stats.motorcycle}</div>`;
+                        if (stats.bus > 0) statsHTML += `<div class="stat-item"><span class="stat-icon">🚌</span>${stats.bus}</div>`;
+                        if (stats.truck > 0) statsHTML += `<div class="stat-item"><span class="stat-icon">🚚</span>${stats.truck}</div>`;
+                        if (stats.bicycle > 0) statsHTML += `<div class="stat-item"><span class="stat-icon">🚴</span>${stats.bicycle}</div>`;
+
+                        return `
+                        <div class="camera-card">
+                            <div class="camera-header">
+                                <span class="camera-name">${camera.name}</span>
+                                <div class="detection-badge">
+                                    <span>🎯</span>
+                                    <span>${total}</span>
+                                </div>
+                                <div class="status-indicator"></div>
+                                ${statsHTML ? `<div class="stats-panel">${statsHTML}</div>` : ''}
+                            </div>
+                            <img class="camera-video" src="/video_feed/${camera.id}" alt="${camera.name}">
+                            <div class="camera-controls">
+                                <button class="btn-remove" onclick="removeCamera('${camera.id}')">🗑️ Hapus</button>
+                            </div>
+                        </div>
+                    `;
+                    }).join('') +
+                    '</div>';
+            } catch (error) {
+                console.error('Error loading cameras:', error);
+            }
+        }
+
+        async function removeCamera(cameraId) {
+            if (!confirm('Hapus camera ini?')) return;
+
+            try {
+                const response = await fetch(`/remove_camera/${cameraId}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    loadCameras();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        // Auto-refresh camera list every 5 seconds for real-time stats
+        setInterval(loadCameras, 5000);
+    </script>
+</body>
+</html>

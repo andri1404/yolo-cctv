@@ -1,0 +1,256 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║                                                                   ║
+║   🎥 CARA MENJALANKAN CCTV YOLO DETECTION SYSTEM                 ║
+║                                                                   ║
+║   53 CCTV Kabupaten Banjar Sudah Siap Digunakan!                ║
+║                                                                   ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+
+📋 ADA 2 CARA: OTOMATIS atau MANUAL
+
+═══════════════════════════════════════════════════════════════════
+
+
+🚀 CARA 1: OTOMATIS (PALING MUDAH!) ⭐⭐⭐
+
+1. Double-click file: JALANKAN_SEKARANG.bat
+
+   Script akan:
+   ✅ Cek Python (install otomatis jika belum ada)
+   ✅ Install dependencies otomatis
+   ✅ Start aplikasi
+
+2. Buka CMD BARU, double-click: IMPORT_CAMERAS.bat
+
+   Script akan:
+   ✅ Import 53 cameras otomatis
+
+3. Buka browser: http://localhost:5000
+
+SELESAI! 🎉
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+🔧 CARA 2: MANUAL (Step-by-Step)
+
+STEP 1: INSTALL PYTHON
+-----------------------
+1. Buka: https://www.python.org/downloads/
+2. Download Python (klik tombol kuning)
+3. Jalankan installer
+4. ⚠️  PENTING: CENTANG "Add Python to PATH" ✅
+5. Klik "Install Now"
+6. Tunggu sampai selesai
+7. Restart Command Prompt
+
+
+STEP 2: INSTALL DEPENDENCIES
+-----------------------------
+Buka Command Prompt di folder ini, ketik:
+
+    pip install -r requirements.txt
+
+Tunggu 3-5 menit sampai selesai.
+
+
+STEP 3: JALANKAN APLIKASI
+--------------------------
+Di Command Prompt yang sama, ketik:
+
+    python app.py
+
+Jangan tutup! Biarkan tetap jalan.
+
+Output akan muncul seperti:
+    Starting CCTV YOLO Detection System
+    Model: yolov8n.pt
+    Server: http://0.0.0.0:5000
+    Application ready!
+
+
+STEP 4: IMPORT CAMERAS (Opsional)
+----------------------------------
+Buka Command Prompt BARU (yang pertama tetap jalan!), ketik:
+
+    python import_all_banjarkab.py
+
+Script akan import 53 cameras otomatis.
+
+
+STEP 5: BUKA BROWSER
+---------------------
+Buka browser, ketik di address bar:
+
+    http://localhost:5000
+
+Anda akan lihat web interface dengan YOLO detection!
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+💡 TIPS & TROUBLESHOOTING
+
+
+❓ Jika "python: command not found"
+-----------------------------------
+→ Python belum terinstall atau belum di PATH
+→ Solusi: Install Python dan CENTANG "Add to PATH"
+
+
+❓ Jika "pip: command not found"
+--------------------------------
+→ Pip belum di PATH
+→ Solusi: Gunakan "python -m pip install -r requirements.txt"
+
+
+❓ Jika "ModuleNotFoundError"
+-----------------------------
+→ Dependencies belum terinstall
+→ Solusi: pip install -r requirements.txt
+
+
+❓ Jika "Port 5000 already in use"
+----------------------------------
+→ Port sudah dipakai aplikasi lain
+→ Solusi: Edit config.py, ganti FLASK_PORT = 8080
+
+
+❓ Jika import_all_banjarkab.py error
+--------------------------------------
+→ Aplikasi belum running
+→ Solusi: Pastikan "python app.py" jalan dulu
+
+
+❓ Jika camera tidak tampil
+----------------------------
+→ Beberapa camera mungkin offline
+→ Solusi: Normal, coba camera lain
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+📁 FILE-FILE PENTING
+
+
+JALANKAN_SEKARANG.bat
+→ Script otomatis untuk start app (RECOMMENDED!)
+
+IMPORT_CAMERAS.bat
+→ Script otomatis untuk import 53 cameras
+
+banjarkab_cameras.json
+→ Data 53 cameras lengkap
+
+app.py
+→ Aplikasi utama (Flask + YOLO)
+
+config.py
+→ Konfigurasi (bisa di-edit)
+
+requirements.txt
+→ List dependencies Python
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+📊 SETELAH RUNNING
+
+
+Apa yang akan Anda lihat di browser:
+
+✅ Modern web interface
+✅ Grid view untuk semua cameras
+✅ Real-time YOLO object detection
+✅ Bounding boxes dengan labels
+✅ Live/Offline status tiap camera
+✅ Tambah/hapus camera
+
+
+Objek yang bisa dideteksi:
+• Person (orang)
+• Car, motorcycle, bus, truck (kendaraan)
+• Dan 75+ objek lainnya (COCO dataset)
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+🎯 QUICK COMMANDS
+
+
+Install Python + Start App:
+    JALANKAN_SEKARANG.bat
+
+Import 53 Cameras:
+    IMPORT_CAMERAS.bat
+
+Start App Manual:
+    python app.py
+
+Import Manual:
+    python import_all_banjarkab.py
+
+Test Single Camera:
+    python test_camera.py "URL_STREAM"
+
+Check Python:
+    python --version
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+📚 DOKUMENTASI LENGKAP
+
+
+Baca file-file ini untuk info lebih detail:
+
+🚀_START_NOW.txt        - Quick summary
+READY_TO_RUN.md         - Panduan lengkap
+BANJARKAB_GUIDE.md      - Khusus CCTV Banjarkab
+START_HERE.md           - Quick start
+INSTALL.md              - Instalasi detail
+USAGE.md                - Cara penggunaan
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+✅ CHECKLIST
+
+
+Sebelum menjalankan, pastikan:
+
+□ Python terinstall (python --version)
+□ Add to PATH dicentang saat install
+□ Command Prompt di-restart setelah install Python
+□ Dependencies terinstall (pip install -r requirements.txt)
+□ Berada di folder yang benar
+□ Port 5000 tidak dipakai aplikasi lain
+
+
+═══════════════════════════════════════════════════════════════════
+
+
+🎉 SELAMAT MENCOBA!
+
+
+Project ini 100% complete dan ready to use!
+
+Total: 53 CCTV Banjarkab siap pakai
+Format: HLS (.m3u8)
+Detection: YOLOv8
+
+Tinggal install Python → run → enjoy! 🚀
+
+
+═══════════════════════════════════════════════════════════════════
+
+Last Updated: 2025-11-20
+Status: ✅ Production Ready

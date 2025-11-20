@@ -1,0 +1,201 @@
+================================================================================
+  QUICK GUIDE: DEPLOY ONLINE TANPA NGROK (5-10 MENIT)
+================================================================================
+
+RECOMMENDED: RAILWAY.APP (Paling Mudah & Cepat!)
+
+================================================================================
+  STEP 1: INSTALL GIT (Jika Belum Ada)
+================================================================================
+
+Download & Install Git:
+https://git-scm.com/downloads
+
+Atau via winget:
+winget install --id Git.Git -e --source winget
+
+================================================================================
+  STEP 2: UPLOAD KE GITHUB
+================================================================================
+
+1. Buat akun GitHub: https://github.com/signup
+
+2. Buat repository baru:
+   - Buka: https://github.com/new
+   - Nama: yolo-cctv
+   - Public atau Private (terserah)
+   - Klik "Create repository"
+
+3. Upload project (jalankan di terminal):
+
+   cd C:\Users\Administrator\Downloads\yolo
+
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/USERNAME/yolo-cctv.git
+   git push -u origin main
+
+   (Ganti USERNAME dengan username GitHub Anda)
+
+================================================================================
+  STEP 3: DEPLOY KE RAILWAY
+================================================================================
+
+1. Buka Railway: https://railway.app/
+
+2. Sign up dengan GitHub (gratis $5 credit per bulan)
+
+3. Deploy:
+   - Klik "New Project"
+   - Pilih "Deploy from GitHub repo"
+   - Pilih repository "yolo-cctv"
+   - Railway akan otomatis detect & deploy!
+
+4. Tunggu build selesai (5-10 menit pertama kali)
+
+5. Setelah selesai, klik "Generate Domain"
+
+6. DONE! Anda dapat URL seperti:
+   https://yolo-cctv-production.railway.app
+
+7. Share URL ini ke SIAPA SAJA!
+
+================================================================================
+  ALTERNATIVE: RENDER.COM (Gratis Selamanya)
+================================================================================
+
+Jika ingin 100% gratis (dengan batasan):
+
+1. Buka: https://render.com/
+
+2. Sign up dengan GitHub
+
+3. Deploy:
+   - Klik "New +" → "Web Service"
+   - Connect GitHub repo
+   - Settings:
+     * Name: yolo-cctv
+     * Environment: Python 3
+     * Build Command: pip install -r requirements.txt
+     * Start Command: gunicorn app:app
+   - Klik "Create Web Service"
+
+4. Tunggu deploy (5-10 menit)
+
+5. URL: https://yolo-cctv.onrender.com
+
+CATATAN: Render free tier akan "sleep" setelah 15 menit tidak ada traffic.
+         First request akan lambat ~30 detik (cold start).
+
+================================================================================
+  PERBANDINGAN
+================================================================================
+
+RAILWAY (RECOMMENDED):
+  + Always online (tidak sleep)
+  + Fast deployment
+  + $5 credit/bulan (cukup untuk project kecil)
+  + Auto deploy saat push ke GitHub
+  + Real-time logs
+  + Easy setup
+  - Perlu bayar setelah $5 credit habis (~550 jam)
+
+RENDER:
+  + Gratis SELAMANYA
+  + Easy setup
+  + Auto deploy
+  - Server sleep setelah 15 menit
+  - Cold start ~30 detik
+  - Slower build time
+
+REKOMENDASI:
+  - Demo/Testing: Render.com (gratis)
+  - Production: Railway.app (always online, fast)
+
+================================================================================
+  SETELAH DEPLOY
+================================================================================
+
+URL Anda akan bisa diakses dari:
+  - Komputer mana saja
+  - HP mana saja (WiFi/data)
+  - Lokasi mana saja
+  - Negara mana saja
+  - HTTPS secure
+  - Tidak perlu ngrok
+  - Tidak perlu VPS
+
+TINGGAL SHARE URL!
+
+================================================================================
+  TROUBLESHOOTING
+================================================================================
+
+Git Command Not Found?
+  → Install Git dari https://git-scm.com/downloads
+
+Build Failed?
+  → Cek logs di Railway/Render dashboard
+  → Pastikan requirements.txt ada
+
+App Crash?
+  → Lihat logs di dashboard
+  → Kemungkinan: Memory limit
+  → Solusi: Optimize atau upgrade plan
+
+Render App Sleep?
+  → Normal untuk free tier
+  → Upgrade ke $7/bulan untuk always on
+  → Atau gunakan Railway
+
+================================================================================
+  FILES YANG SUDAH DISIAPKAN
+================================================================================
+
+✓ requirements.txt   : Dependencies
+✓ Procfile          : Deployment config
+✓ runtime.txt       : Python version
+✓ config.py         : Support PORT env var
+✓ DEPLOY_ONLINE.md  : Dokumentasi lengkap
+
+Semua siap deploy!
+
+================================================================================
+  TOTAL WAKTU: 10 MENIT
+================================================================================
+
+Step 1: Install Git (2 menit)
+Step 2: Upload ke GitHub (3 menit)
+Step 3: Deploy ke Railway/Render (5 menit)
+
+HASIL: URL yang bisa diakses siapa saja dari mana saja!
+
+================================================================================
+  SUMMARY
+================================================================================
+
+CARA TERCEPAT:
+  1. Buat akun GitHub
+  2. Upload project ke GitHub
+  3. Sign up Railway dengan GitHub
+  4. Deploy dari GitHub repo
+  5. Generate domain
+  6. DONE!
+
+URL AKHIR:
+  https://yolo-cctv-production.railway.app
+
+  Bisa diakses:
+    ✓ Dari mana saja
+    ✓ Oleh siapa saja
+    ✓ Tanpa ngrok
+    ✓ HTTPS secure
+    ✓ Always online (Railway)
+
+================================================================================
+
+Untuk dokumentasi lengkap, lihat: DEPLOY_ONLINE.md
+
+================================================================================
