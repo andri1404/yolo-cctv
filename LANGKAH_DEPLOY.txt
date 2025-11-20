@@ -1,0 +1,208 @@
+================================================================================
+  APLIKASI SIAP DEPLOY! IKUTI LANGKAH INI (10 MENIT)
+================================================================================
+
+STATUS PERSIAPAN:
+  ✅ Git sudah diinstall
+  ✅ Repository sudah diinisialisasi
+  ✅ File sudah di-commit
+  ✅ Branch sudah di-set ke 'main'
+  ✅ requirements.txt sudah ready (opencv-python-headless + gunicorn)
+  ✅ Procfile sudah ready
+  ✅ runtime.txt sudah ready (Python 3.11.9)
+  ✅ config.py sudah support environment variables
+
+TINGGAL 3 LANGKAH LAGI!
+
+================================================================================
+  LANGKAH 1: BUAT AKUN GITHUB (2 MENIT)
+================================================================================
+
+1. Buka: https://github.com/signup
+2. Daftar dengan email Anda
+3. Verifikasi email
+4. Login ke GitHub
+
+================================================================================
+  LANGKAH 2: BUAT REPOSITORY & UPLOAD CODE (3 MENIT)
+================================================================================
+
+1. Buka: https://github.com/new
+
+2. Isi form:
+   - Repository name: yolo-cctv
+   - Description: CCTV YOLOv11 Real-time Detection System
+   - Public atau Private (pilih Public agar bisa deploy gratis)
+   - JANGAN centang "Initialize this repository with a README"
+
+3. Klik "Create repository"
+
+4. GitHub akan tampilkan instruksi. ABAIKAN instruksi itu.
+   Jalankan command ini di terminal (ganti USERNAME dengan username GitHub Anda):
+
+   git remote add origin https://github.com/USERNAME/yolo-cctv.git
+   git push -u origin main
+
+5. Saat diminta username/password:
+   - Username: [username GitHub Anda]
+   - Password: [gunakan Personal Access Token, bukan password]
+
+   Cara buat token:
+   - Buka: https://github.com/settings/tokens
+   - Generate new token (classic)
+   - Centang: repo
+   - Copy token dan paste sebagai password
+
+6. Tunggu upload selesai
+
+================================================================================
+  LANGKAH 3: DEPLOY KE RAILWAY (5 MENIT) - RECOMMENDED
+================================================================================
+
+1. Buka: https://railway.app/
+
+2. Klik "Start a New Project"
+
+3. Pilih "Login with GitHub"
+
+4. Authorize Railway
+
+5. Klik "New Project"
+
+6. Pilih "Deploy from GitHub repo"
+
+7. Pilih repository "yolo-cctv"
+
+8. Railway akan otomatis:
+   - Detect Python
+   - Install dependencies dari requirements.txt
+   - Jalankan command dari Procfile
+   - Build aplikasi (tunggu 5-10 menit)
+
+9. Setelah build selesai, klik tab "Settings"
+
+10. Scroll ke "Networking" → Klik "Generate Domain"
+
+11. DONE! Anda akan dapat URL seperti:
+    https://yolo-cctv-production.railway.app
+
+12. Buka URL tersebut di browser!
+
+================================================================================
+  ALTERNATIF: RENDER.COM (100% GRATIS SELAMANYA)
+================================================================================
+
+Jika ingin 100% gratis (tapi dengan batasan server sleep setelah 15 menit):
+
+1. Buka: https://render.com/
+
+2. Sign up dengan GitHub
+
+3. Klik "New +" → "Web Service"
+
+4. Connect repository "yolo-cctv"
+
+5. Isi form:
+   - Name: yolo-cctv
+   - Environment: Python 3
+   - Build Command: pip install -r requirements.txt
+   - Start Command: gunicorn app:app
+
+6. Pilih "Free" plan
+
+7. Klik "Create Web Service"
+
+8. Tunggu build selesai (5-10 menit)
+
+9. URL: https://yolo-cctv.onrender.com
+
+CATATAN: Render free tier akan sleep setelah 15 menit tidak ada traffic.
+         Request pertama akan lambat ~30 detik (cold start).
+
+================================================================================
+  HASIL AKHIR
+================================================================================
+
+Setelah deploy, aplikasi Anda akan:
+
+  ✅ Online 24/7 (Railway) atau on-demand (Render)
+  ✅ Bisa diakses dari MANA SAJA
+  ✅ Bisa diakses oleh SIAPA SAJA
+  ✅ HTTPS secure
+  ✅ Tidak perlu ngrok
+  ✅ Tidak perlu VPS
+  ✅ URL permanen
+
+SHARE URL KE SIAPA SAJA!
+
+================================================================================
+  TROUBLESHOOTING
+================================================================================
+
+Build Failed di Railway/Render?
+  → Cek logs di dashboard
+  → Pastikan requirements.txt ada dan benar
+  → Cek apakah Python version di runtime.txt support (3.11.9)
+
+Git Push Gagal?
+  → Pastikan sudah login GitHub
+  → Pastikan remote URL benar (cek dengan: git remote -v)
+  → Gunakan Personal Access Token, bukan password
+
+App Crash?
+  → Lihat logs di Railway/Render dashboard
+  → Kemungkinan: Memory limit exceeded
+  → Solusi: Optimize code atau upgrade plan
+
+Render App Sleep?
+  → Normal untuk free tier
+  → Upgrade ke $7/bulan untuk always on
+  → Atau gunakan Railway ($5 credit/bulan)
+
+================================================================================
+  BIAYA
+================================================================================
+
+RAILWAY (RECOMMENDED):
+  - $5 credit gratis per bulan
+  - Cukup untuk ~550 jam/bulan
+  - Always online, tidak sleep
+  - Fast deployment
+
+  Estimasi usage project ini: ~200-300 jam/bulan
+  → Masih ada sisa credit!
+
+RENDER (ALTERNATIF):
+  - 100% gratis selamanya
+  - Tapi server sleep setelah 15 menit
+  - Cold start ~30 detik
+  - Cocok untuk demo/testing
+
+REKOMENDASI:
+  → Gunakan Railway untuk production (always online)
+  → Gunakan Render untuk testing/demo
+
+================================================================================
+  DOKUMENTASI LENGKAP
+================================================================================
+
+Lihat file-file ini untuk informasi lebih detail:
+  - DEPLOY_ONLINE.md    : Panduan lengkap deployment
+  - DEPLOY_QUICK.txt    : Ringkasan cepat
+  - README.md           : Dokumentasi project
+  - CARA_AKSES_DARI_LUAR.md : Cara akses dari lokasi lain
+
+================================================================================
+  SUPPORT
+================================================================================
+
+Railway: https://discord.gg/railway
+Render: https://render.com/docs
+
+================================================================================
+
+SELAMAT! APLIKASI ANDA SUDAH SIAP DEPLOY KE CLOUD!
+
+Ikuti 3 langkah di atas, dan dalam 10 menit aplikasi Anda akan online!
+
+================================================================================
